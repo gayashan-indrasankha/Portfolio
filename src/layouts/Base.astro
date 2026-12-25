@@ -1,0 +1,90 @@
+---
+import '../styles/global.css';
+import bodyFont from '@fontsource-variable/sofia-sans/files/sofia-sans-latin-wght-normal.woff2?url';
+import titleFont from '@fontsource-variable/sofia-sans-semi-condensed/files/sofia-sans-semi-condensed-latin-wght-normal.woff2?url';
+import Icon from '../components/Icon.astro';
+import { profile } from '../data/profile';
+
+interface Props { title: string; description: string; index?: boolean }
+const { title, description, index = true } = Astro.props;
+const url = new URL(Astro.url.pathname.replace(/(.)\/$/, '$1'), Astro.site);
+const card = new URL('/social-card.jpg', Astro.site);
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: Astro.site?.href,
+  email: `mailto:${profile.email}`,
+  sameAs: [profile.github, profile.linkedin],
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'University of Colombo School of Computing' },
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {index ? <link rel="canonical" href={url} /> : <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={card} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={titleFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top wrap">
+      <a class="name" href="/">{profile.name}</a>
+      <nav aria-label="Main">
+        <a href="/#projects">Projects</a>
+        <a href="/#experience">Experience</a>
+        <a href="/#skills">Skills</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      <a class="button small" href={profile.cv}>CV (PDF)<Icon name="down" /></a>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="contact" id="contact">
+      <div class="wrap">
+        <div>
+          <h2>Hiring a software engineering intern?</h2>
+          <p>Email is the best way to reach me. I’m happy to walk through any of this work or the code behind it.</p>
+        </div>
+        <div class="reach">
+          <a class="address" href={`mailto:${profile.email}`}>{profile.email}</a>
+          <div class="actions">
+            <button class="button" type="button" id="copy-email" data-email={profile.email}>Copy email address</button>
+            <a class="button line" href={profile.cv}>Download CV<Icon name="down" /></a>
+          </div>
+          <ul class="links">
+            <li><a href={profile.linkedin}>LinkedIn<Icon name="out" /></a></li>
+            <li><a href={profile.github}>GitHub<Icon name="out" /></a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const button = document.querySelector<HTMLButtonElement>('#copy-email');
+      button?.addEventListener('click', async () => {
+        const label = 'Copy email address';
+        try {
+          await navigator.clipboard.writeText(button.dataset.email ?? '');
+          button.textContent = 'Email address copied';
+        } catch {
+          button.textContent = 'Couldn’t copy. Select the address above';
+        }
+        setTimeout(() => (button.textContent = label), 2500);
+      });
+    </script>
+  </body>
+</html>

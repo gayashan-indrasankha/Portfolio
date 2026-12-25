@@ -1,0 +1,27 @@
+---
+import { amount, type Proof } from '../data/projects';
+import Icon from './Icon.astro';
+interface Props { proof: Proof }
+const { proof } = Astro.props;
+---
+<div class="proof">
+  {proof.kind === 'compare' && (
+    <dl class="bars">
+      {[proof.before, proof.after].map((row) => (
+        <div>
+          <dt>{row.label}</dt>
+          <dd><span class="bar" style={`--w:${(row.value / proof.before.value) * 100}%`} /><b>{amount(row.value, proof.unit)}</b></dd>
+        </div>
+      ))}
+    </dl>
+  )}
+  {proof.kind === 'checks' && (
+    <div class="ticks" aria-hidden="true" style={`--cols:${proof.count > 24 ? Math.ceil(proof.count / 3) : 12}`}>
+      {Array.from({ length: proof.count }, () => <svg viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7" /></svg>)}
+    </div>
+  )}
+  {proof.kind === 'share' && (
+    <div class="share"><span class="bar" style={`--w:${proof.percent}%`} /><b>{proof.label}</b></div>
+  )}
+  <p>{proof.text}{proof.source && <>{' '}<a class="source" href={proof.source.href}>{proof.source.label}<Icon name="out" /></a></>}</p>
+</div>

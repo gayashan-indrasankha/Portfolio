@@ -1,0 +1,14 @@
+---
+// BizFlows has no public screenshots, so its page shows how the parts I work on connect.
+const parts = [
+  { name: 'Sign in', note: 'JWT with refresh-token rotation' },
+  { name: 'Check role', note: 'Workspace and project access' },
+  { name: 'Build workflow', note: 'Connect steps on the canvas' },
+  { name: 'Validate and save', note: 'Server re-checks every connection' },
+];
+---
+<figure class="diagram">
+  <ol>{parts.map((part) => <li><b>{part.name}</b><span>{part.note}</span></li>)}</ol>
+  <p><b>Step library</b><span>Versioned steps with defined inputs and outputs feed the canvas and both checks.</span></p>
+  <figcaption>How the parts I work on connect. This is a diagram, not a screenshot, because the code is private.</figcaption>
+</figure>

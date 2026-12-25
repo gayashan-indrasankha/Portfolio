@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Page not found" description="This page doesn’t exist." index={false}>
+  <section class="wrap missing">
+    <h1>This page doesn’t exist</h1>
+    <p>The link may be old. My projects and CV are on the home page.</p>
+    <p><a class="strong" href="/">Go to the home page<Icon name="arrow" /></a></p>
+  </section>
+</Base>

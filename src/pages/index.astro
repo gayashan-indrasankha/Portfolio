@@ -1,0 +1,147 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Proof from '../components/Proof.astro';
+import ProjectLinks from '../components/ProjectLinks.astro';
+import portrait from '../assets/portrait.jpg';
+import lifeosWeek from '../assets/projects/lifeos-week.png';
+import swiftDashboard from '../assets/projects/swifttrack-dashboard.png';
+import vatRecords from '../assets/projects/vatmatch-records.png';
+import { profile, facts, experience, education, skills } from '../data/profile';
+import { projects } from '../data/projects';
+
+const large = projects.filter((p) => p.onHome === 'large');
+const small = projects.filter((p) => p.onHome === 'small');
+// The three apps shown at the top. Phones show only the front one.
+const stage = [
+  { slug: 'lifeos', place: 'front', src: lifeosWeek, alt: 'LifeOS, a planning app, showing the week view' },
+  { slug: 'vatmatch', place: 'left', src: vatRecords, alt: 'VatMatch, a tool that checks purchase records against supplier invoices' },
+  { slug: 'swifttrack', place: 'right', src: swiftDashboard, alt: 'SwiftTrack, a dashboard for delivery orders' },
+];
+const vars = (p: (typeof projects)[number]) => `--panel:${p.colour.panel};--accent:${p.colour.accent}`;
+---
+<Base title={`${profile.name}, software engineering intern candidate`} description={profile.metaDescription}>
+  <section class="hero">
+    <div class="wrap pitch">
+      <div class="me">
+        <Image src={portrait} alt="" width={88} height={88} densities={[1, 2, 3]} loading="eager" />
+        <p><b>{profile.name}</b>{profile.location}</p>
+      </div>
+      <h1>I build and test <span>full-stack</span>{' '}software</h1>
+      <p>{profile.intro}</p>
+      {profile.availability && <p class="available">{profile.availability}</p>}
+      <div class="actions">
+        <a class="button" href={profile.cv}>Download CV<Icon name="down" /></a>
+        <a class="button line" href={`mailto:${profile.email}`}>Email me</a>
+      </div>
+      <ul class="links">
+        <li><a href={profile.github}>GitHub<Icon name="out" /></a></li>
+        <li><a href={profile.linkedin}>LinkedIn<Icon name="out" /></a></li>
+      </ul>
+    </div>
+    <div class="stage">
+      {stage.map((shot) => (
+        <a class={shot.place} href={`/projects/${shot.slug}`}>
+          <Image src={shot.src} alt={shot.alt} widths={[480, 720, 960, 1280, 1440]} sizes={shot.place === 'front' ? '(min-width: 860px) 52vw, 140vw' : '40vw'} quality={80} loading={shot.place === 'front' ? 'eager' : 'lazy'} fetchpriority={shot.place === 'front' ? 'high' : 'auto'} />
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <dl class="facts wrap">
+    {facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+  </dl>
+
+  <section id="projects">
+    <div class="wrap intro">
+      <h2>Projects</h2>
+      <p>Five projects, strongest first. VatMatch and Revraze are private and still being built. For the others, the link next to a number opens the report or file it comes from.</p>
+    </div>
+
+    {large.map((p) => (
+      <article class="project" style={vars(p)}>
+        <div class="text">
+          <h3>{p.name}</h3>
+          {p.status && <p class="status">{p.status}</p>}
+          <p class="tagline">{p.tagline}</p>
+          <p class="context">{p.context}</p>
+          <p>{p.myPart}</p>
+          {p.proof && <Proof proof={p.proof} />}
+          <p class="stack">{p.stack.join(', ')}</p>
+          <ProjectLinks project={p} />
+        </div>
+        {p.cover && (
+          <a class:list={['panel', { fill: p.cover.fill }]} href={`/projects/${p.slug}`} tabindex="-1" aria-hidden="true">
+            <Image src={p.cover.src} alt="" widths={[640, 960, 1280, 1440]} sizes="(min-width: 960px) 58vw, 100vw" quality={78} />
+          </a>
+        )}
+      </article>
+    ))}
+
+    <div class="wrap pair">
+      {small.map((p) => (
+        <article class="project small" style={vars(p)}>
+          {p.cover && (
+            <a class:list={['panel', { fill: p.cover.fill }]} href={`/projects/${p.slug}`} tabindex="-1" aria-hidden="true">
+              <Image src={p.cover.src} alt="" widths={[480, 720, 1080]} sizes="(min-width: 760px) 45vw, 100vw" quality={78} />
+            </a>
+          )}
+          <div class="text">
+            <h3>{p.name}</h3>
+            {p.status && <p class="status">{p.status}</p>}
+            <p class="tagline">{p.tagline}</p>
+            <p class="context">{p.context}</p>
+            <p>{p.myPart}</p>
+            <p class="stack">{p.stack.join(', ')}</p>
+            <ProjectLinks project={p} />
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="experience" class="wrap split">
+    <h2>Experience and education</h2>
+    <div>
+      {experience.map((job) => (
+        <article class="job">
+          <header>
+            <h3>{job.role}</h3>
+            <p>{job.place}</p>
+            {job.note && <p class="context">{job.note}</p>}
+            <p class="period">{job.period}</p>
+          </header>
+          <div>
+            <ul>{job.points.map((point) => <li>{point}</li>)}</ul>
+            {job.tools && <p class="stack">{job.tools}</p>}
+            {job.link && <p><a class="strong" href={job.link.href}>{job.link.label}<Icon name="arrow" /></a></p>}
+          </div>
+        </article>
+      ))}
+      <article class="job">
+        <header>
+          <h3>{education.degree}</h3>
+          <p>{education.school}</p>
+          <p class="period">{education.period}</p>
+        </header>
+        <div>
+          <p>Current GPA {education.gpa}. Relevant courses: {education.courses.join(', ')}.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills" class="wrap split">
+    <h2>Skills</h2>
+    <dl class="skills">
+      {skills.map((s) => (
+        <div>
+          <dt>{s.group}</dt>
+          <dd>{s.items.join(', ')}</dd>
+          <dd class="used">{s.used}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+</Base>

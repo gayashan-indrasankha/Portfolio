@@ -1,0 +1,12 @@
+---
+import type { Project } from '../data/projects';
+import Icon from './Icon.astro';
+interface Props { project: Project; study?: boolean }
+const { project, study = true } = Astro.props;
+---
+<ul class="links">
+  {study && <li><a class="strong" href={`/projects/${project.slug}`}>How I built {project.name}<Icon name="arrow" /></a></li>}
+  {project.repo && <li><a href={project.repo} aria-label={`${project.name} code on GitHub`}>Code<Icon name="out" /></a></li>}
+  {!project.repo && <li class="private">Code is private</li>}
+  {project.live && <li><a href={project.live.href}>{project.live.label}<Icon name="out" /></a></li>}
+</ul>
