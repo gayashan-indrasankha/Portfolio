@@ -138,10 +138,25 @@ a:hover { text-decoration-thickness: 2px; }
   .project:not(.small) .panel { min-height: 620px; border-radius: 10px 0 0 10px; }
   .project:not(.small) .text { padding-block: 20px; }
 }
-.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 56px clamp(28px, 4vw, 56px); padding-top: clamp(56px, 6vw, 88px); }
+.pair { display: grid; gap: 56px clamp(28px, 4vw, 56px); padding-top: clamp(56px, 6vw, 88px); }
 .project.small { align-content: start; gap: 24px; }
 .project.small .text { align-content: start; }
 .project.small .panel { height: clamp(230px, 27vw, 340px); border-radius: 10px; }
+/* A project that has only just started: a list of parts instead of a screenshot */
+.project.small .parts { display: grid; gap: 14px; align-content: center; height: auto; padding: clamp(24px, 3vw, 40px); }
+.parts .label { font: 700 1.375rem/1.2 var(--title); }
+.parts li { display: grid; grid-template-columns: 26px 1fr auto; gap: 14px; align-items: start; padding-block: 13px; border-top: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); line-height: 1.35; }
+.parts li:last-child { padding-bottom: 0; }
+.parts svg { width: 26px; height: 26px; padding: 3px; border: 2px dashed var(--accent); border-radius: 3px; fill: none; stroke: #fff; stroke-width: 2.2; }
+.parts .done svg { border-style: solid; background: var(--accent); }
+.parts b { display: block; font-weight: 650; }
+.parts span { color: var(--accent); font-weight: 650; }
+@media (min-width: 760px) {
+  .pair { grid-template-columns: 1fr 1fr; }
+  .project.wide { grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: normal; }
+  .project.wide .text { align-content: center; }
+  .project.wide .panel { order: -1; }
+}
 
 /* Evidence */
 .proof { display: grid; gap: 12px; padding-block: 18px; border-block: 1px solid var(--line); font-size: 1.0625rem; }

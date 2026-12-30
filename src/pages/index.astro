@@ -9,7 +9,7 @@ import lifeosWeek from '../assets/projects/lifeos-week.png';
 import swiftDashboard from '../assets/projects/swifttrack-dashboard.png';
 import vatRecords from '../assets/projects/vatmatch-records.png';
 import { profile, facts, experience, education, skills } from '../data/profile';
-import { projects } from '../data/projects';
+import { projects, starting } from '../data/projects';
 
 const large = projects.filter((p) => p.onHome === 'large');
 const small = projects.filter((p) => p.onHome === 'small');
@@ -19,7 +19,7 @@ const stage = [
   { slug: 'vatmatch', place: 'left', src: vatRecords, alt: 'VatMatch, a tool that checks purchase records against supplier invoices' },
   { slug: 'swifttrack', place: 'right', src: swiftDashboard, alt: 'SwiftTrack, a dashboard for delivery orders' },
 ];
-const vars = (p: (typeof projects)[number]) => `--panel:${p.colour.panel};--accent:${p.colour.accent}`;
+const vars = (p: { colour: { panel: string; accent: string } }) => `--panel:${p.colour.panel};--accent:${p.colour.accent}`;
 ---
 <Base title={`${profile.name}, software engineering intern candidate`} description={profile.metaDescription}>
   <section class="hero">
@@ -56,7 +56,7 @@ const vars = (p: (typeof projects)[number]) => `--panel:${p.colour.panel};--acce
   <section id="projects">
     <div class="wrap intro">
       <h2>Projects</h2>
-      <p>Five projects, strongest first. VatMatch and Revraze are private and still being built. For the others, the link next to a number opens the report or file it comes from.</p>
+      <p>Six projects, strongest first. VatMatch, Revraze and TrafficTwin AI are still being built, and the first two are private. Where the code is public, the link next to a number opens the report or file it comes from.</p>
     </div>
 
     {large.map((p) => (
@@ -98,6 +98,32 @@ const vars = (p: (typeof projects)[number]) => `--panel:${p.colour.panel};--acce
           </div>
         </article>
       ))}
+
+      <article class="project small wide" style={vars(starting)}>
+        <div class="text">
+          <h3>{starting.name}</h3>
+          <p class="status">{starting.status}</p>
+          <p class="tagline">{starting.tagline}</p>
+          <p class="context">{starting.context}</p>
+          <p>{starting.myPart}</p>
+          <p class="stack">{starting.stack.join(', ')}</p>
+          <ul class="links">
+            {starting.links.map((link) => <li><a href={link.href} aria-label={`${starting.name}: ${link.label} on GitHub`}>{link.label}<Icon name="out" /></a></li>)}
+          </ul>
+        </div>
+        <div class="panel parts">
+          <p class="label">My part</p>
+          <ul>
+            {starting.parts.map((part) => (
+              <li class:list={{ done: part.done }}>
+                <svg viewBox="0 0 16 16" aria-hidden="true">{part.done && <path d="m3.5 8.5 3 3 6-7" />}</svg>
+                <p><b>{part.name}</b>{part.note}</p>
+                <span>{part.done ? 'Done' : 'Next'}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </article>
     </div>
   </section>
 

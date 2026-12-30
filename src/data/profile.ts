@@ -65,7 +65,7 @@ export const skills = [
   {
     group: 'Languages',
     items: ['TypeScript', 'JavaScript', 'SQL', 'PHP', 'Java', 'Python', 'HTML', 'CSS'],
-    used: 'TypeScript in LifeOS and BizFlows, PHP in NexBus, Java in VatMatch.',
+    used: 'TypeScript in LifeOS and BizFlows, PHP in NexBus, Java in VatMatch, Python in TrafficTwin AI.',
   },
   {
     group: 'Frameworks and APIs',

@@ -429,3 +429,26 @@ export const projects: Project[] = [
     limits: 'The repository is private, so there’s no code to link to. The current version covers designing, checking and saving workflows. I’m happy to talk through my part in an interview.',
   },
 ];
+
+// Only just started, so it has no screenshots or results yet, and gets a short card instead of a page.
+// When the vehicle counter has a test result and a working page, move it into the list above and delete this.
+export const starting = {
+  name: 'TrafficTwin AI',
+  status: 'In progress',
+  tagline: 'A web app that will show recorded traffic, forecast it up to an hour ahead and test road closures.',
+  context: 'University machine learning project, five people, started December 2026.',
+  myPart:
+    'I planned the work with the team, set up the repository, and built the first version of the server with an AI coding agent. My machine learning part comes next: counting vehicles in recorded road video. There are no results to show yet.',
+  parts: [
+    { name: 'Team plan', note: 'Tasks, owners and order', done: true },
+    { name: 'Repository and checks', note: 'Tests run on every pull request', done: true },
+    { name: 'First version of the server', note: 'FastAPI, SQLite and background jobs', done: true },
+    { name: 'Vehicle counter', note: 'Counts by direction and vehicle type', done: false },
+  ],
+  stack: ['Python', 'FastAPI', 'SQLite', 'pytest', 'GitHub Actions'],
+  links: [
+    { label: 'Code', href: `${gh}/TrafficTwin-AI` },
+    { label: 'Server pull request', href: `${gh}/TrafficTwin-AI/pull/15` },
+  ],
+  colour: { panel: '#fbe2a1', accent: '#7a4f00' },
+};
