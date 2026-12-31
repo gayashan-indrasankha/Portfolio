@@ -7,6 +7,6 @@ const { project, study = true } = Astro.props;
 <ul class="links">
   {study && <li><a class="strong" href={`/projects/${project.slug}`}>How I built {project.name}<Icon name="arrow" /></a></li>}
   {project.repo && <li><a href={project.repo} aria-label={`${project.name} code on GitHub`}>Code<Icon name="out" /></a></li>}
-  {!project.repo && <li class="private">Code is private</li>}
+  {!project.repo && <li class="private">Code shown in interviews</li>}
   {project.live && <li><a href={project.live.href}>{project.live.label}<Icon name="out" /></a></li>}
 </ul>

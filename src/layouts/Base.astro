@@ -16,6 +16,7 @@ const person = {
   url: Astro.site?.href,
   email: `mailto:${profile.email}`,
   sameAs: [profile.github, profile.linkedin],
+  description: profile.claim,
   affiliation: { '@type': 'CollegeOrUniversity', name: 'University of Colombo School of Computing' },
 };
 ---
@@ -35,7 +36,7 @@ const person = {
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#0d0b0a" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={titleFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
@@ -46,8 +47,8 @@ const person = {
     <header class="top wrap">
       <a class="name" href="/">{profile.name}</a>
       <nav aria-label="Main">
-        <a href="/#projects">Projects</a>
         <a href="/#experience">Experience</a>
+        <a href="/#projects">Projects</a>
         <a href="/#skills">Skills</a>
         <a href="/#contact">Contact</a>
       </nav>
@@ -57,7 +58,7 @@ const person = {
     <footer class="contact" id="contact">
       <div class="wrap">
         <div>
-          <h2>Hiring a software engineering intern?</h2>
+          <h2>Hiring a software, AI or ML intern?</h2>
           <p>Email is the best way to reach me. I’m happy to walk through any of this work or the code behind it.</p>
         </div>
         <div class="reach">

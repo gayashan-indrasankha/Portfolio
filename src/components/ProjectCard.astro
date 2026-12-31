@@ -1,0 +1,28 @@
+---
+// A project on the home page: its 3D model on one side, the short story on the other.
+import { Image } from 'astro:assets';
+import ProjectLinks from './ProjectLinks.astro';
+import Proof from './Proof.astro';
+import Stage from './Stage.astro';
+import type { Project } from '../data/projects';
+interface Props { project: Project }
+const { project: p } = Astro.props;
+---
+<article class="project" id={p.slug}>
+  <Stage slug={p.slug} name={p.name} steps={p.steps} />
+  <div class="text">
+    <h3>{p.name}</h3>
+    <p class="tagline">{p.tagline}</p>
+    <p class="context">{p.context}</p>
+    <dl class="story">
+      <div><dt>The problem</dt><dd>{p.problem}</dd></div>
+      <div><dt>My part</dt><dd>{p.myPart}</dd></div>
+    </dl>
+    {p.proof && <Proof proof={p.proof} />}
+    <p class="stack">{p.stack.join(', ')}</p>
+    <ProjectLinks project={p} />
+    <a class="peek" href={`/projects/${p.slug}`} tabindex="-1" aria-hidden="true">
+      <Image src={p.cover.src} alt="" widths={[480, 720, 1080]} sizes="(min-width: 960px) 38vw, 92vw" quality={78} />
+    </a>
+  </div>
+</article>

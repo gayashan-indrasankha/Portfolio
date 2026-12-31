@@ -1,0 +1,35 @@
+---
+// A project's 3D model with its four steps.
+import Still from './Still.astro';
+interface Props { slug: string; name: string; steps: string[] }
+const { slug, name, steps } = Astro.props;
+---
+<figure class="stage">
+  <div class="model" data-model={slug} role="img" aria-label={`3D model of how ${name} works. The steps are listed below it.`}>
+    <Still slug={slug} widths={[420, 760, 1200]} sizes="(min-width: 960px) 55vw, 100vw" />
+  </div>
+  <button class="motion" type="button" data-motion hidden aria-label="Pause the 3D models" title="Pause or play">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause" d="M5 3.5v9M11 3.5v9" /><path class="play" d="m5 3 8 5-8 5z" /></svg>
+  </button>
+  <figcaption>
+    <ol class="marks">
+      {steps.map((step, i) => <li><button type="button" data-step disabled><b>{i + 1}</b>{step}</button></li>)}
+    </ol>
+  </figcaption>
+</figure>
+
+<script>
+  // Load the 3D code once the page itself is ready, and not at all for people who save data.
+  const begin = () =>
+    import('../three/stage')
+      .then((m) => {
+        const stage = m.start();
+        if (import.meta.env.DEV) Object.assign(window, { stage });
+      })
+      .catch(() => {}); // no WebGL: the still pictures stay
+  const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+  if (!saveData) {
+    if ('requestIdleCallback' in window) requestIdleCallback(begin, { timeout: 1500 });
+    else setTimeout(begin, 400);
+  }
+</script>

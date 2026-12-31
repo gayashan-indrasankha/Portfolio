@@ -1,0 +1,8 @@
+---
+// The still picture of a project's 3D model. It shows first, and stays wherever 3D can't run.
+import { Image } from 'astro:assets';
+interface Props { slug: string; widths: number[]; sizes: string; loading?: 'eager' | 'lazy' }
+const { slug, widths, sizes, loading = 'lazy' } = Astro.props;
+const stills = import.meta.glob<{ default: ImageMetadata }>('../assets/models/*.webp', { eager: true });
+---
+<Image src={stills[`../assets/models/${slug}.webp`].default} alt="" widths={widths} sizes={sizes} quality={82} loading={loading} />
