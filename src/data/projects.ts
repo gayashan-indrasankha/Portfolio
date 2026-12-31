@@ -97,7 +97,7 @@ export const bizflows: Project = {
   cover: { src: bizEditor, alt: 'BizFlows editor with a supplier price workflow: an HTTP request feeding a table and a chart' },
   role: 'Software engineer, full stack',
   team: 'Five people, mentored by a Senior Software Engineer at FactN Software',
-  year: 'July 2025 to December 2026',
+  year: 'May 2026 to present',
   result:
     'Someone who doesn’t write code can design a workflow, see exactly what’s wrong with it, and publish it as an app their team opens at its own address.',
   rules: [

@@ -55,7 +55,7 @@ export const education = {
   degree: 'BSc in Information Systems',
   school: 'University of Colombo School of Computing (UCSC)',
   period: '2024 to 2027 (expected)',
-  gpa: '3.15 / 4.00',
+  gpa: '3.20 / 4.00',
   courses: [
     'Object Oriented Programming',
     'Data Structures and Algorithms',
