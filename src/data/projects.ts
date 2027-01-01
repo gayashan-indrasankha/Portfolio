@@ -69,6 +69,7 @@ export interface Project {
 }
 
 const gh = 'https://github.com/gayashan-indrasankha';
+const vatmatch = `${gh}/VatMatch`;
 const lifeos = `${gh}/LifeOS`;
 const swift = `${gh}/Middleware-Architecture-for-SwiftLogistics`;
 const nexbus = `${gh}/NexBus`;
@@ -76,6 +77,7 @@ const traffic = `${gh}/TrafficTwin-AI`;
 const pathai = `${gh}/AI-Driven-Skill-to-Career-Pathway-Predictor`;
 
 // Source links point at a fixed commit, so they keep matching the text here.
+const vatmatchAt = `${vatmatch}/blob/65c5482`;
 const lifeosAt = `${lifeos}/blob/705ce5e`;
 const swiftAt = `${swift}/blob/8ea154a`;
 const nexbusAt = `${nexbus}/blob/c16d0ee`;
@@ -177,10 +179,12 @@ export const projects: Project[] = [
       after: { label: 'VatMatch', value: 0.006 },
       unit: '%',
       text: 'Wrong matches among those accepted automatically, in 320,000 generated records. “Similarity” picks the invoice that looks most alike.',
+      source: { label: 'Measured results', href: `${vatmatchAt}/docs/benchmarks/matching.md` },
     },
     stack: ['Java 21', 'Spring Boot', 'PostgreSQL', 'React', 'TypeScript', 'Docker', 'GitHub Actions'],
     steps: ['A record meets an invoice', 'Number and VAT are compared', 'One pair doesn’t agree', 'A person decides'],
     cover: { src: vatRecords, alt: 'VatMatch records page for October 2026, listing each purchase with its result and the reason' },
+    repo: vatmatch,
     role: 'Product owner and developer, working with AI coding agents',
     team: 'Just me',
     year: 'December 2026',
@@ -220,6 +224,7 @@ export const projects: Project[] = [
           ],
           caption: 'Share of the true matches each method found.',
         },
+        source: { label: 'All results', href: `${vatmatchAt}/docs/benchmarks/matching.md` },
         image: { src: vatRecord, alt: 'VatMatch record page comparing the amounts in the company’s books with the supplier’s invoice', caption: 'A mismatch, with both sides and the reason.' },
       },
       {
@@ -247,7 +252,7 @@ export const projects: Project[] = [
       },
     ],
     limits:
-      'The data is generated, so the figures compare the methods. They don’t predict the result for a real company, and VatMatch isn’t connected to any tax system. The code is private, and I’m happy to walk through it.',
+      'The data is generated, so the figures compare the methods. They don’t predict the result for a real company, and VatMatch isn’t connected to any tax system.',
   },
   {
     slug: 'traffictwin',
